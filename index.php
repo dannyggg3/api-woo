@@ -34,7 +34,7 @@ echo "➜ Obteniendo datos origen ...    \n";
 
     // Conexión API origen
         // ===================
-        $url_API="http://191.100.23.116:82/api22/api/sp_inventariocodigo.php?alterno=".$reg->meta_value;
+        $url_API="http://191.100.23.116:82/interimpex/api/sp_inventariocodigo.php?alterno=".$reg->meta_value;
 
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
