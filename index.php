@@ -22,7 +22,7 @@ $woocommerce = new Client(
 
 require "config/Conexion.php";
 
-$sql="SELECT * from wp0u_postmeta where meta_key='_sku' and meta_value='96522-7611' limit 1;";
+$sql="SELECT * from wp0u_postmeta where meta_key='_sku';";
 $resp=ejecutarConsulta($sql);
 $item_data = [];
 echo "➜ Obteniendo datos origen ...    \n";
