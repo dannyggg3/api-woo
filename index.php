@@ -22,7 +22,7 @@ $woocommerce = new Client(
 
 require "config/Conexion.php";
 
-$sql="SELECT * from wp0u_postmeta where meta_key='_sku' limit 10;";
+$sql="SELECT * from wp0u_postmeta where meta_key='_sku';";
 $resp=ejecutarConsulta($sql);
 $item_data = [];
 echo "➜ Obteniendo datos origen ...    \n";
@@ -62,6 +62,8 @@ echo "➜ Obteniendo datos origen ...    \n";
                     $cantidad+=$item['cantidad']; 
             }
 
+            $_stock ="UPDATE wp0u_postmeta set meta_value='$cantidad' WHERE post_id=$reg->post_id AND meta_key='_stock' ";
+            $respSt=ejecutarConsulta($_stock);
             $item_data[] = [
                 'id' => $reg->meta_value,
                 //'regular_price' => $search_item['price'],
