@@ -86,6 +86,10 @@ echo "➜ Obteniendo datos origen ...    \n";
 
  print_r($item_data);
 
+
+ die('Datos actualizados');
+
+ 
  
 
   // Construimos información a actualizar en lotes
