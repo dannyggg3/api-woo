@@ -22,7 +22,7 @@ $woocommerce = new Client(
 
 require "config/Conexion.php";
 
-$sql="SELECT * from wp0u_postmeta where meta_key='_sku';";
+$sql="SELECT * from wp0u_postmeta where meta_key='_sku' and meta_value='96522-7611' limit 1;";
 $resp=ejecutarConsulta($sql);
 $item_data = [];
 echo "➜ Obteniendo datos origen ...    \n";
@@ -64,6 +64,16 @@ echo "➜ Obteniendo datos origen ...    \n";
 
             $_stock ="UPDATE wp0u_postmeta set meta_value='$cantidad' WHERE post_id=$reg->post_id AND meta_key='_stock' ";
             $respSt=ejecutarConsulta($_stock);
+
+            if((int)$cantidad >0){
+                $_stock_status ="UPDATE wp0u_postmeta set meta_value='instock' WHERE post_id=$reg->post_id AND meta_key='_stock_status' ";
+                ejecutarConsulta($_stock_status);
+            }else{
+                $_stock_status ="UPDATE wp0u_postmeta set meta_value='outofstock' WHERE post_id=$reg->post_id AND meta_key='_stock_status' ";
+                ejecutarConsulta($_stock_status);
+            }
+           
+
             $item_data[] = [
                 'id' => $reg->meta_value,
                 //'regular_price' => $search_item['price'],
