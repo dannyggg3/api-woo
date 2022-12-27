@@ -2,18 +2,6 @@
 
 require "config/Conexion.php";
 
-
-// CREATE TABLE IF NOT EXISTS `api` (
-//     `id` int(11) NOT NULL,
-//     `sku` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
-//     `cantidad` int(11) NOT NULL
-//   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
-// ALTER TABLE `api`
-//   ADD PRIMARY KEY (`id`);
-
-// ALTER TABLE `api`
-//   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
-
 $sqlDel=" truncate table api ";
 ejecutarConsulta($sqlDel);
 
