@@ -27,3 +27,10 @@ CREATE TABLE IF NOT EXISTS `api` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 ```
+
+## Ejecucion desde un CRON Job en cPanel
+```
+Minute	Hour	Day	Month	Weekday	Command
+45	*	*	*	*	/usr/local/bin/php /home/special6/repositories/api-woo/index.php
+*/15	*	*	*	*	/usr/local/bin/php /home/special6/repositories/api-woo/orders.php
+```
