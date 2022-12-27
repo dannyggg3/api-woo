@@ -18,14 +18,12 @@ php index.php
 
 php orders.php
 
-## CREAR TABLA PARA SINCRONIZADOR CON API QUE TRAE TODOS LOS PRODUCTOS
-
+## Crear tabla para sincronizador con API que trae todos los productos
+```
 CREATE TABLE IF NOT EXISTS `api` (
-    `id` int(11) NOT NULL,
-    `sku` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
-    `cantidad` int(11) NOT NULL
-  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
-ALTER TABLE `api`
-  ADD PRIMARY KEY (`id`);
-ALTER TABLE `api`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+    `id` INT AUTO_INCREMENT NOT NULL,
+    `sku` VARCHAR(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+    `cantidad` INT NOT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+```
