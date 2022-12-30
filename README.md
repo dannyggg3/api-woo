@@ -28,6 +28,12 @@ CREATE TABLE IF NOT EXISTS `api` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 ```
 
+## APIs para sincronización
+
+1. Obtener inventario de todos los productos: `http://191.100.23.116:82/interimpex/api/sp_inventario.php`
+2. Obtener inventario de un solo producto: `http://191.100.23.116:82/interimpex/api/sp_inventariocodigo.php?alterno=SKU_PRODUCTO`
+3. Enviar información de orden: `http://191.100.23.116:82/interimpex/api/update_cabecera_detalle_pedido.php`
+
 ## Ejecucion desde un CRON Job en cPanel
 ```
 Minute	Hour	Day	Month	Weekday	Command
