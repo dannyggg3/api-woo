@@ -113,4 +113,6 @@ foreach ($products as $item){
 
 //echo json_encode($products);
 
+die();
 
+?>
