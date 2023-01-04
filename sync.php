@@ -66,14 +66,14 @@ echo "➜ Obteniendo datos origen ...    <br>";
 
     while ($rec = $respSqlWp->fetch_object()) {
 
-        $_stock ="UPDATE wp0u_postmeta set meta_value=$rec->cantidad WHERE post_id=$rec->sku AND meta_key='_stock' ";
+        $_stock ="UPDATE wp0u_postmeta set meta_value=$rec->cantidad WHERE post_id=$rec->post_id AND meta_key='_stock' ";
         $respSt=ejecutarConsulta($_stock);
 
         if((int)$rec->cantidad >0){
-            $_stock_status ="UPDATE wp0u_postmeta set meta_value='instock' WHERE post_id=$rec->sku AND meta_key='_stock_status' ";
+            $_stock_status ="UPDATE wp0u_postmeta set meta_value='instock' WHERE post_id=$rec->post_id AND meta_key='_stock_status' ";
             ejecutarConsulta($_stock_status);
         }else{
-            $_stock_status ="UPDATE wp0u_postmeta set meta_value='outofstock' WHERE post_id=$rec->sku AND meta_key='_stock_status' ";
+            $_stock_status ="UPDATE wp0u_postmeta set meta_value='outofstock' WHERE post_id=$rec->post_id AND meta_key='_stock_status' ";
             ejecutarConsulta($_stock_status);
         }
         $cont++;
