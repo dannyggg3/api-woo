@@ -6,7 +6,7 @@ $sqlDel=" truncate table api ";
 ejecutarConsulta($sqlDel);
 
 
-echo "➜ Obteniendo datos origen ...    <br>";
+echo "➜ Obteniendo datos origen ...\n    <br>";
 
     $curl = curl_init();
 
@@ -36,27 +36,30 @@ echo "➜ Obteniendo datos origen ...    <br>";
  
 
     //RECORRER ARRAY DE CONSULTA 
-    echo "➜ Combinando datos...    <br>";
+    echo "➜ Combinando datos...\n    <br>";
     foreach ($items_origin['body'] as $item){
 
+        $bodega=(int)$item['bodega_id'];
         $sku=$item['producto_id'];
-        $cantidad=(int)$item['cantidad'];;
-      
-                $sqlSearch="SELECT `id`, `sku`, `cantidad` FROM `api` WHERE sku='$sku' ";
-                $respSqlSearch=ejecutarConsulta($sqlSearch);
-                $respSelectSearch=$respSqlSearch->fetch_object();
-                if(empty($respSelectSearch)){
+        $cantidad=(int)$item['cantidad'];
+        
+        if ($bodega == 1 || $bodega == 3 || $bodega == 6 || $bodega == 38 || $bodega == 43 || $bodega == 44) {
+            $sqlSearch="SELECT `id`, `sku`, `cantidad` FROM `api` WHERE sku='$sku' ";
+            $respSqlSearch=ejecutarConsulta($sqlSearch);
+            $respSelectSearch=$respSqlSearch->fetch_object();
+            if(empty($respSelectSearch)){
 
-                    $insertSku="INSERT INTO `api`(`id`, `sku`, `cantidad`) VALUES (null,'$sku','$cantidad')";
-                    ejecutarConsulta($insertSku);
+                $insertSku="INSERT INTO `api`(`id`, `sku`, `cantidad`) VALUES (null,'$sku','$cantidad')";
+                ejecutarConsulta($insertSku);
 
-                }else{
-                    $updateSku="UPDATE api set cantidad = cantidad+'$cantidad' where sku='$sku'";
-                    ejecutarConsulta($updateSku);
-                }
+            }else{
+                $updateSku="UPDATE api set cantidad = cantidad+'$cantidad' where sku='$sku'";
+                ejecutarConsulta($updateSku);
+            }        
+        }        
     }
 
-    echo "➜ Actualizando datos...    <br>";
+    echo "➜ Actualizando datos...\n    <br>";
 
     //ACTUALIZO EL STOCK EN LA BASE DE DATOS
     $sqlWp="SELECT * from wp0u_postmeta w inner join api a on w.meta_value=a.sku and w.meta_key='_sku'";
@@ -80,7 +83,7 @@ echo "➜ Obteniendo datos origen ...    <br>";
       
     }
 
-    echo $cont." ➜ Datos Actualizados...    <br>";
+    echo $cont." ➜ Datos Actualizados...\n    <br>";
 
     
 
