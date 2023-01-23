@@ -5,6 +5,11 @@ require "config/Conexion.php";
 $sqlDel=" truncate table api ";
 ejecutarConsulta($sqlDel);
 
+$sqlQuant ="UPDATE wp0u_postmeta set meta_value=0 WHERE meta_key='_stock' ";
+ejecutarConsulta($sqlQuant);
+$sqlStatus ="UPDATE wp0u_postmeta set meta_value='outofstock' WHERE meta_key='_stock_status' ";
+ejecutarConsulta($sqlStatus);
+
 
 echo "➜ Obteniendo datos origen ...\n    <br>";
 
