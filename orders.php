@@ -18,7 +18,12 @@ $woocommerce = new Client(
 
 echo "➜ Obteniendo datos origen ...    <br><BR>";
 
-$products = $woocommerce->get('orders');
+$params = array(
+    'created_at_min' => date( 'Y-m-d', strtotime( 'today' ) ),
+    'created_at_max' => date( 'Y-m-d', strtotime( 'tomorrow' ) )
+);
+
+$products = $woocommerce->get('orders',$params);
 
 foreach ($products as $item){
 
